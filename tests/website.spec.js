@@ -9,6 +9,32 @@ import { readFile } from 'node:fs/promises';
 
 const routes = ['/home', '/solutions', '/the-crew', '/contact-us', '/projects', '/s-projects-side-by-side', '/english-privacy-policy', '/english-terms-conditions', '/english-refund-policy', '/accessibility-statement'];
 
+test('footer policies render locally with complete content and working section links', async ({ page }) => {
+  const pages = [
+    { title: 'Privacy Policy', path: '/english-privacy-policy', lastSection: 'What to include in the Privacy Policy', text: 'the specific practices regarding minors\' data collection' },
+    { title: 'Terms & Conditions', path: '/english-terms-conditions', lastSection: 'What to include in the T&C document', text: 'the website owner\'s right to suspend or cancel a member\'s account' },
+    { title: 'Refund Policy', path: '/english-refund-policy', lastSection: 'What to include in the Refund Policy', text: 'under which conditions will the customer receive a refund' },
+    { title: 'Accessibility Statement', path: '/accessibility-statement', lastSection: 'Requests, issues, and suggestions', text: '[Enter any additional contact details if relevant / available]' },
+  ];
+  const originalSiteRequests = [];
+  page.on('request', request => { if (new URL(request.url()).hostname === 'www.synrgy.eco') originalSiteRequests.push(request.url()); });
+  for (const policy of pages) {
+    await page.goto('/home');
+    await page.locator('footer').getByRole('link', { name: policy.title, exact: true }).click();
+    await expect(page).toHaveURL(policy.path);
+    await expect(page.getByRole('heading', { name: policy.title, level: 1 })).toBeVisible();
+    await expect(page.getByRole('article')).toContainText(policy.text);
+    await expect(page.locator('a[href*="www.synrgy.eco"]')).toHaveCount(0);
+    await page.getByRole('navigation', { name: policy.title + ' sections' }).getByRole('link', { name: policy.lastSection, exact: true }).click();
+    await expect(page.getByRole('heading', { name: policy.lastSection, exact: true })).toBeInViewport();
+    await page.reload();
+    await expect(page.getByRole('article')).toContainText(policy.text);
+    await page.getByRole('link', { name: 'Contact Us', exact: true }).filter({ has: page.locator('svg') }).click();
+    await expect(page).toHaveURL('/contact-us');
+  }
+  expect(originalSiteRequests).toEqual([]);
+});
+
 test('all existing routes load with usable images and no accessibility violations', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -100,7 +126,7 @@ test('saved enquiries persist after reopening the database', async () => {
 
 test('mobile pages fit the viewport and cards work by tap', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ['/home', '/solutions', '/the-crew', '/contact-us']) {
+  for (const path of ['/home', '/solutions', '/the-crew', '/contact-us', '/english-privacy-policy', '/english-terms-conditions', '/english-refund-policy', '/accessibility-statement']) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()).violations).toEqual([]);

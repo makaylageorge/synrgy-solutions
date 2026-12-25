@@ -78,7 +78,32 @@ function Projects() {
 }
 
 function Policy({ policy }) {
-  return <div className="container policy-page"><h1 className="rule-heading">{policy.title}</h1><p>The current {policy.title.toLowerCase()} remains available on the existing Synrgy Solutions website during this local redesign.</p><a className="button-gold" href={'https://www.synrgy.eco' + policy.path} target="_blank" rel="noreferrer">Read Current {policy.title}<ArrowRight size={20} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a><p>This local preview stores submitted test enquiries on this computer. No email is sent.</p></div>;
+  function resourceLink(resource) {
+    return <p className="policy-resource">To learn more about this, check out the article <a href={resource.url} target="_blank" rel="noreferrer">{resource.title}<span className="sr-only"> (opens in a new tab)</span></a>.</p>;
+  }
+  return <div className="container policy-page">
+    <h1 className="rule-heading">{policy.title}</h1>
+    <p className="preview-notice policy-notice">Content carried over from the existing website. Its template wording and unfilled fields have been preserved.</p>
+    <div className="policy-layout">
+      <aside className="policy-sidebar">
+        <nav className="policy-nav" aria-label={policy.title + ' sections'}>
+          <h2>On This Page</h2>
+          <ul>{policy.sections.map(section => <li key={section.id}><a href={'#' + section.id}>{section.title}</a></li>)}</ul>
+        </nav>
+        <div className="policy-help"><h2>Need to Talk?</h2><p>Get in touch with the Synrgy Solutions team.</p><Link className="support-link" to="/contact-us">Contact Us <ArrowRight size={19} aria-hidden="true" /></Link></div>
+      </aside>
+      <article className="policy-content" aria-label={policy.title}>
+        {policy.introduction && <div className="policy-introduction">{policy.introduction.map(paragraph => <p key={paragraph}>{paragraph}</p>)}{policy.resource && resourceLink(policy.resource)}</div>}
+        {policy.sections.map(section => <section className="policy-section" key={section.id} aria-labelledby={section.id}>
+          <h2 id={section.id} tabIndex={-1}>{section.title}</h2>
+          {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          {section.items && <ul>{section.items.map(item => <li key={item}>{item}</li>)}</ul>}
+          {section.resource && resourceLink(section.resource)}
+        </section>)}
+        <Link className="button-gold" to="/home">Back to Home <ArrowRight size={20} aria-hidden="true" /></Link>
+      </article>
+    </div>
+  </div>;
 }
 
 export default function App() {
