@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Jura:wght@500;600;700&family=Roboto+Condensed:wght@300;400;500&display=swap');
+
+:root { font-family: 'Roboto Condensed', sans-serif; color: #fff; background: #29332f; font-synthesis: none; --gold: #aa883f; --gold-panel: #8b702f; --blue: #216a93; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; background: linear-gradient(#27302edb, #27302edb), url('/assets/river.jpg') center top / cover fixed; }
+button, input, textarea { font: inherit; }
+a { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+header :focus-visible, .button-gold:focus-visible, .footer-actions :focus-visible { outline-color: #131d19; }
+main:focus { outline: none; }
+p { font-size: 1.25rem; line-height: 1.5; font-weight: 300; }
+h1, h2, h3 { font-weight: 500; }
+.container { width: min(1160px, 86%); margin-inline: auto; }
+.site-header { color: #111b15; background: linear-gradient(110deg, #b49349ed, #a3833eea), url('/assets/river.jpg') center / cover; }
+.brand-row { display: flex; align-items: center; gap: 24px; padding: 10px 28px; min-height: 70px; }
+.logo { display: block; width: 125px; height: 51px; object-fit: contain; }
+.brand-row > p { font-family: Jura, sans-serif; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; font-size: clamp(1rem, 2.1vw, 1.75rem); margin: 0; }
+.header-contact { display: flex; gap: 22px; margin-left: auto; }
+.header-contact a { display: grid; place-items: center; min-width: 38px; min-height: 38px; }
+.header-contact svg { width: 27px; height: 27px; stroke-width: 1.4; }
+nav { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #554923; border-bottom: 1px solid #554923; }
+nav a { font-family: Cinzel, Georgia, serif; text-decoration: none; text-align: center; padding: 7px 8px; border-right: 1px solid #554923; font-size: 1.2rem; }
+nav a:last-child { border: 0; }
+nav a:hover, nav a.active { background: #ffffff24; }
+.rule-heading { font-family: Jura, sans-serif; letter-spacing: .08em; text-align: center; text-transform: uppercase; font-weight: 700; font-size: clamp(1.65rem, 3vw, 2.7rem); line-height: 1.25; padding-bottom: 20px; border-bottom: 1px solid #e4e6e1; margin: 0 0 50px; }
+.home-intro { padding-top: 48px; }
+.principle-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(25px, 7vw, 110px); }
+.principle-card { position: relative; display: block; width: 100%; aspect-ratio: .9; padding: 0; border: 6px solid var(--gold); cursor: pointer; background: #29332f; color: #fff; overflow: hidden; }
+.principle-card > img { height: 100%; width: 100%; object-fit: cover; display: block; }
+.principle-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 22px; font-size: clamp(1rem, 1.7vw, 1.35rem); line-height: 1.6; background: #202925e8; opacity: 0; transition: opacity .2s; }
+.principle-card:hover .principle-overlay, .principle-card:focus-visible .principle-overlay, .is-open .principle-overlay { opacity: 1; }
+.is-dismissed .principle-card .principle-overlay { opacity: 0; }
+.card-hint { position: absolute; bottom: 0; right: 0; display: flex; gap: 5px; align-items: center; background: #17251ded; padding: 7px 10px; font-size: .85rem; }
+.principle h2 { font-family: Jura, sans-serif; font-weight: 700; font-size: clamp(1.5rem, 2.8vw, 2.6rem); letter-spacing: .06em; text-transform: uppercase; text-align: center; margin-top: 16px; }
+.vision { padding-block: 90px 65px; text-align: center; }
+.vision .rule-heading { margin-bottom: 25px; }
+.approach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 55px; padding-top: 60px; }
+.approach { text-decoration: none; }
+.approach svg { width: 140px; height: 140px; }
+.approach h3 { font-family: Jura, sans-serif; text-transform: uppercase; font-size: 2.5rem; letter-spacing: .07em; margin: 18px 0 8px; }
+.approach p { font-size: 1rem; }
+.approach:hover h3 { text-decoration: underline; text-underline-offset: 7px; }
+.solutions-page, .crew-page, .contact-page, .projects-page, .policy-page { padding-block: 45px 65px; }
+.solutions-page > .rule-heading { font-size: clamp(2.1rem, 4vw, 3.5rem); letter-spacing: .25em; margin-bottom: 25px; }
+.page-intro { text-align: center; margin: 0 0 45px; }
+.service-section { margin-block: 35px 55px; scroll-margin-top: 25px; }
+.service-section > h2 { font: 400 clamp(1.5rem, 3vw, 2.4rem) Cinzel, Georgia, serif; margin-bottom: 18px; }
+.service-panel { display: grid; grid-template-columns: minmax(200px, .85fr) 2fr; gap: 28px; padding: 26px; align-items: center; background: var(--gold-panel); }
+.service-0 .service-panel { grid-template-columns: 60px minmax(180px, .85fr) 2fr; }
+.service-1 .service-panel { background: var(--blue); }
+.service-2 .service-panel { grid-template-columns: 2fr 1fr; }
+.service-2 .service-copy { order: -1; }
+.service-panel img { width: 100%; aspect-ratio: 1.25; object-fit: cover; }
+.vertical-title { font: 400 2.2rem Cinzel, Georgia, serif; writing-mode: vertical-rl; transform: rotate(180deg); border-left: 1px solid #fff; padding-left: 20px; margin: 0; align-self: stretch; text-align: center; }
+.service-copy p { margin-top: 0; }
+.service-copy p:last-of-type { margin-bottom: 16px; }
+.support-link { display: inline-flex; align-items: center; gap: 9px; font-size: 1.1rem; text-underline-offset: 5px; }
+.offerings { font-size: 1rem; }
+.offerings a { text-underline-offset: 4px; }
+blockquote { font-size: 1.2rem; line-height: 1.5; text-align: center; margin: 60px 0 0; }
+cite { display: block; margin-top: 10px; }
+.crew-grid { display: grid; gap: 35px; margin-bottom: 35px; }
+.crew-card { display: grid; grid-template-columns: 250px 1fr; gap: 35px; padding: 26px; background: #23302bea; border: 1px solid var(--gold); }
+.crew-card img { width: 100%; height: 310px; object-fit: cover; }
+.crew-card h2 { font: 500 2rem Cinzel, Georgia, serif; margin-bottom: 8px; }
+.role { color: #e5c67e; margin-top: 0; }
+.button-gold { display: inline-flex; align-items: center; justify-content: center; gap: 15px; padding: 14px 24px; background: #bd9b51; border: 1px solid #d2b66f; color: #122019; text-decoration: none; font-weight: 500; cursor: pointer; min-height: 48px; }
+.button-gold:hover { background: #d4b66f; }
+.button-gold:disabled { opacity: .6; cursor: wait; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 65px; }
+.contact-details { padding-top: 10px; }
+.contact-details h2 { font: 400 1.8rem Cinzel, Georgia, serif; }
+.contact-details > a { display: flex; align-items: center; gap: 15px; margin: 25px 0; line-height: 1.6; font-size: 1.2rem; text-underline-offset: 5px; }
+.contact-details svg { flex-shrink: 0; }
+.contact-details h3 { font: 400 1.5rem Cinzel, Georgia, serif; margin-top: 40px; }
+.contact-form { padding: 30px; background: #203029f2; border: 1px solid var(--gold); }
+.preview-notice { font-size: 1rem; margin-top: 0; padding-bottom: 18px; border-bottom: 1px solid #b9bfae; }
+.contact-form label { display: block; font-size: 1.1rem; margin-bottom: 20px; }
+.name-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+input, textarea { width: 100%; margin-top: 8px; border: 1px solid #c1c9c0; background: #fff; color: #19281f; padding: 12px; border-radius: 0; }
+textarea { resize: vertical; }
+.form-status { font-size: 1rem; min-height: 24px; margin-bottom: 0; }
+.form-status.error { color: #ffc0ad; }
+.project-image { display: block; max-width: 750px; width: 100%; margin: 0 auto 35px; }
+.projects-page { text-align: center; }
+.policy-page { min-height: 60vh; }
+.footer-actions { display: grid; grid-template-columns: 1fr 1fr; background: #ad8b42; color: #111c15; }
+.footer-actions a { text-align: center; text-decoration: none; font: 400 clamp(1.5rem, 3vw, 2.6rem) Cinzel, Georgia, serif; padding: 12px; border: 1px solid #685326; }
+.footer-actions a:hover { background: #c7a65c; }
+.footer-meta { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 18px; padding: 24px; background: #1b2824; font-size: .875rem; }
+.local-badge { color: #e5c67e; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; top: 8px; left: 8px; transform: translateY(-150%); z-index: 10; padding: 14px; background: #fff; color: #15231b; }
+.skip-link:focus { transform: none; }
+@media (max-width: 850px) {
+  .brand-row { gap: 15px; padding-inline: 15px; }
+  .brand-row > p { font-size: 1rem; letter-spacing: .1em; }
+  .header-contact { gap: 6px; }
+  .container { width: 90%; }
+  .principle-grid { gap: 24px; }
+  .principle-overlay { padding: 10px; font-size: 1rem; line-height: 1.35; }
+  .approach-grid { gap: 25px; }
+  .approach h3 { font-size: 1.9rem; }
+  .service-panel, .service-0 .service-panel, .service-2 .service-panel { grid-template-columns: 1fr 1.5fr; gap: 20px; padding: 20px; }
+  .vertical-title { grid-column: 1 / -1; writing-mode: horizontal-tb; transform: none; border: 0; border-bottom: 1px solid #fff; padding: 0 0 12px; text-align: left; }
+  .contact-grid { gap: 30px; grid-template-columns: 1fr 1.3fr; }
+  .contact-form { padding: 20px; }
+}
+@media (max-width: 600px) {
+  body { background-attachment: scroll; }
+  .brand-row { flex-wrap: wrap; justify-content: space-between; padding: 10px 18px; gap: 8px; }
+  .brand-row > p { order: 3; width: 100%; text-align: center; font-size: .85rem; letter-spacing: .15em; padding-block: 5px; }
+  .logo { width: 108px; height: 44px; }
+  nav a { font-size: .8rem; padding: 12px 3px; }
+  .home-intro { padding-top: 30px; }
+  .rule-heading { margin-bottom: 30px; }
+  .principle-grid { grid-template-columns: 1fr; gap: 25px; max-width: 360px; margin-inline: auto; }
+  .principle-card { aspect-ratio: 1; }
+  .principle-overlay { font-size: 1.3rem; padding: 25px; line-height: 1.6; }
+  .principle h2 { font-size: 2rem; margin-bottom: 0; }
+  .vision { padding-block: 50px; }
+  .approach-grid { grid-template-columns: 1fr; padding-top: 30px; gap: 35px; }
+  .approach svg { width: 110px; height: 110px; }
+  .approach p { max-width: 300px; margin-inline: auto; }
+  .service-panel, .service-0 .service-panel, .service-2 .service-panel { grid-template-columns: 1fr; }
+  .service-panel img { max-height: 280px; }
+  .service-2 .service-copy { order: initial; }
+  .crew-card { grid-template-columns: 1fr; padding: 20px; gap: 10px; }
+  .crew-card img { height: 340px; }
+  .contact-grid, .name-fields { grid-template-columns: 1fr; }
+  .contact-details h2 { font-size: 1.5rem; }
+  p { font-size: 1.1rem; }
+  .footer-meta { gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
