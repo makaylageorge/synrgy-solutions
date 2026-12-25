@@ -9,47 +9,31 @@ import { readFile } from 'node:fs/promises';
 
 const routes = ['/home', '/solutions', '/the-crew', '/contact-us', '/projects', '/s-projects-side-by-side', '/english-privacy-policy', '/english-terms-conditions', '/english-refund-policy', '/accessibility-statement'];
 
-test('partnership stages and field filters update content accessibly', async ({ page }) => {
+test('restored homepage uses refined fonts and entrance only on first visit', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/home');
-  const stages = page.getByRole('group', { name: 'Partnership stages' });
-  await stages.getByRole('button', { name: '02 Maintain' }).click();
-  await expect(stages.getByRole('button', { name: '02 Maintain' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('#process-detail')).toContainText('Restoration is a relationship.');
-  await stages.getByRole('button', { name: '03 Educate' }).focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('#process-detail')).toContainText('Make stewardship shared.');
-  await page.goto('/projects');
-  const filters = page.getByRole('group', { name: 'Filter field gallery' });
-  await filters.getByRole('button', { name: 'Community', exact: true }).click();
-  await expect(page.locator('.field-card')).toHaveCount(1);
-  await expect(page.locator('.field-card')).toContainText('Community Outreach & Education');
-  await filters.getByRole('button', { name: 'All', exact: true }).click();
-  await expect(page.locator('.field-card')).toHaveCount(3);
+  const heading = page.getByRole('heading', { name: 'Solutions that Renew People and Planet' });
+  await expect(heading).toHaveCSS('animation-name', 'entry-reveal');
+  await expect(heading).toHaveCSS('font-family', /Playfair Display/);
+  await expect(page.locator('.principle')).toHaveCount(3);
+  await expect(page.locator('.studio-hero')).toHaveCount(0);
+  await page.locator('nav[aria-label="Main navigation"]').getByRole('link', { name: 'Solutions', exact: true }).click();
+  await page.locator('nav[aria-label="Main navigation"]').getByRole('link', { name: 'Home', exact: true }).click();
+  await expect(heading).toHaveCSS('animation-name', 'none');
 });
 
-test('guided contact includes selected services in the mocked enquiry', async ({ page }) => {
-  await page.goto('/contact-us');
-  await page.getByRole('checkbox', { name: 'Design & Build' }).check();
-  await page.getByRole('checkbox', { name: 'Monitoring & Maintenance' }).check();
-  await page.getByLabel('First Name').fill('Test');
-  await page.getByLabel('Last Name').fill('Visitor');
-  await page.getByLabel('Email', { exact: true }).fill('visitor@example.com');
-  await page.getByLabel('Message', { exact: true }).fill('A site to restore.');
-  const submission = page.waitForRequest(request => request.url().endsWith('/api/enquiries') && request.method() === 'POST');
-  await page.getByRole('button', { name: 'Save Test Enquiry' }).click();
-  const data = (await submission).postDataJSON();
-  expect(data.message).toBe('Interested in: Design & Build, Monitoring & Maintenance\n\nA site to restore.');
-  expect(data.interests).toBeUndefined();
-  await expect(page.getByRole('status')).toContainText('No email was sent.');
-  await expect(page.getByRole('checkbox', { name: 'Design & Build' })).not.toBeChecked();
-});
-
-test('hero respects reduced motion and leads to local enquiry', async ({ page }) => {
+test('entrance respects reduced motion and does not delay keyboard interaction', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/home');
-  await expect(page.locator('.hero-landscape')).toHaveCSS('animation-name', 'none');
-  await page.locator('.studio-hero').getByRole('link', { name: 'Start a Conversation' }).click();
-  await expect(page).toHaveURL('/contact-us');
+  await expect(page.locator('.home-intro > h1')).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.principle').first()).toHaveCSS('animation-name', 'none');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.reload();
+  const card = page.getByRole('button', { name: 'Learn about Biophilic' });
+  await card.focus();
+  await expect(page.locator('.principle').first()).toHaveCSS('animation-name', 'none');
+  await page.keyboard.press('Enter');
+  await expect(card).toHaveAttribute('aria-expanded', 'true');
 });
 
 test('footer policies render locally with complete content and working section links', async ({ page }) => {

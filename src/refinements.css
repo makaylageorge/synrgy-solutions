@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+:root { font-family: 'DM Sans', sans-serif; }
+p { font-weight: 400; }
+.rule-heading, .solutions-page > .rule-heading { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: .015em; }
+.principle h2, .approach h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: .015em; }
+.service-section > h2, .vertical-title, .crew-card h2, .contact-details h2, .contact-details h3, .policy-section h2, .policy-nav h2, .policy-help h2, .footer-actions a { font-family: 'Playfair Display', Georgia, serif; }
+.site-header nav a { font-family: 'Playfair Display', Georgia, serif; }
+.brand-row > p { font-family: 'DM Sans', sans-serif; font-weight: 600; }
+.policy-nav a { font-family: 'DM Sans', sans-serif; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-entrance > .rule-heading { animation: entry-reveal 650ms ease-out both; }
+  .home-entrance .principle { animation: entry-reveal 750ms ease-out both; }
+  .home-entrance .principle:nth-child(1) { animation-delay: 80ms; }
+  .home-entrance .principle:nth-child(2) { animation-delay: 160ms; }
+  .home-entrance .principle:nth-child(3) { animation-delay: 240ms; }
+  .home-entrance:focus-within > .rule-heading, .home-entrance:focus-within .principle { animation: none; }
+}
+
+@keyframes entry-reveal {
+  from { opacity: .15; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

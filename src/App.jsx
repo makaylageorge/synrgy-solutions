@@ -3,7 +3,6 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { ArrowRight, Droplets, Leaf, Mail, MapPin, Phone, Sprout } from 'lucide-react';
 import { crew, policies, principles, services } from './content.js';
 import { saveEnquiry } from './api/client.js';
-import { ConversationBanner, EnquiryGuide, FieldGallery, Partnership, StudioHero } from './Studio.jsx';
 
 function PrincipleCard({ principle }) {
   const [open, setOpen] = useState(false);
@@ -20,12 +19,14 @@ function PrincipleCard({ principle }) {
   </article>;
 }
 
+let homeEntered = false;
+
 function Home() {
+  const [animateEntrance] = useState(() => !homeEntered);
+  useEffect(() => { homeEntered = true; }, []);
   return <>
-    <StudioHero />
-    <section id="principles" className="home-intro container">
-      <p className="eyebrow">Three principles. One living world.</p>
-      <h2 className="principles-title">Nature isn't separate from us.<br /><em>It's where we belong.</em></h2>
+    <section className={'home-intro container' + (animateEntrance ? ' home-entrance' : '')}>
+      <h1 className="rule-heading">Solutions that Renew People and Planet</h1>
       <div className="principle-grid">{principles.map(principle => <PrincipleCard key={principle.name} principle={principle} />)}</div>
     </section>
     <section className="vision container">
@@ -35,9 +36,6 @@ function Home() {
         {[{ name: 'Create', Icon: Droplets, text: 'Design and build biophilic biomes that enhance biodiversity and community well-being.' }, { name: 'Maintain', Icon: Leaf, text: 'Long-term restorative support, maintenance, and rigorous data collection.' }, { name: 'Educate', Icon: Sprout, text: 'Engage local stakeholders, nurture a workforce, and grow environmental awareness.' }].map(({ name, Icon, text }) => <Link className="approach" key={name} to={'/solutions#' + name.toLowerCase()}><Icon aria-hidden="true" strokeWidth={1.1} /><h3>{name}</h3><p>{text}</p></Link>)}
       </div>
     </section>
-    <Partnership />
-    <FieldGallery compact />
-    <ConversationBanner />
   </>;
 }
 
@@ -70,35 +68,17 @@ function Contact() {
   async function submit(event) {
     event.preventDefault();
     const form = event.currentTarget;
-    const data = new FormData(form);
-    const interests = data.getAll('interests');
-    data.delete('interests');
-    const enquiry = Object.fromEntries(data);
-    if (interests.length) enquiry.message = 'Interested in: ' + interests.join(', ') + '\n\n' + enquiry.message;
+    const enquiry = Object.fromEntries(new FormData(form));
     setBusy(true); setStatus(''); setFailed(false);
     try { const result = await saveEnquiry(enquiry); setStatus(result.message); form.reset(); }
     catch (error) { setFailed(true); setStatus(error.message); }
     finally { setBusy(false); statusRef.current?.focus(); }
   }
-  return <div className="container contact-page">
-    <p className="eyebrow">Every living project starts with a conversation</p>
-    <h1 className="rule-heading">Let's Talk About It</h1>
-    <p className="page-intro">A better future is possible. Contact us to learn how to become involved yourself. Have a project you'd like to collaborate on?</p>
-    <div className="contact-grid">
-      <section className="contact-details" aria-label="Contact details"><h2>Grow your vision with us</h2><a href="mailto:contact@synrgy.eco"><Mail aria-hidden="true" />Contact@synrgy.eco</a><a href="tel:+14432979695"><Phone aria-hidden="true" />443-297-9695</a><a href="https://www.google.com/maps/search/?api=1&query=5111+Plainfield+Ave+Baltimore+MD+21206" target="_blank" rel="noreferrer"><MapPin aria-hidden="true" /><span>5111 Plainfield Ave<br />Baltimore, MD 21206<span className="sr-only"> (opens in a new tab)</span></span></a><h3>Opening Hours</h3><p>Monday - Friday<br />9:00 am - 5:00 pm</p></section>
-      <form onSubmit={submit} className="contact-form">
-        <p className="preview-notice"><strong>Local preview:</strong> this form saves test enquiries on this computer only. It does not send email.</p>
-        <EnquiryGuide />
-        <div className="name-fields"><label>First Name<input name="firstName" autoComplete="given-name" required maxLength={100} /></label><label>Last Name<input name="lastName" autoComplete="family-name" required maxLength={100} /></label></div>
-        <label>Email<input type="email" name="email" autoComplete="email" required maxLength={254} /></label><label>Message<textarea name="message" rows={6} required maxLength={4800} /></label>
-        <button type="submit" className="button-gold" disabled={busy}>{busy ? 'Saving...' : 'Save Test Enquiry'}<ArrowRight size={20} aria-hidden="true" /></button><p ref={statusRef} tabIndex={-1} role="status" className={'form-status ' + (failed ? 'error' : '')}>{status}</p>
-      </form>
-    </div>
-  </div>;
+  return <div className="container contact-page"><h1 className="rule-heading">Let's Talk About It</h1><p className="page-intro">A better future is possible. Contact us to learn how to become involved yourself. Have a project you'd like to collaborate on?</p><div className="contact-grid"><section className="contact-details" aria-label="Contact details"><h2>Grow your vision with us</h2><a href="mailto:contact@synrgy.eco"><Mail aria-hidden="true" />Contact@synrgy.eco</a><a href="tel:+14432979695"><Phone aria-hidden="true" />443-297-9695</a><a href="https://www.google.com/maps/search/?api=1&query=5111+Plainfield+Ave+Baltimore+MD+21206" target="_blank" rel="noreferrer"><MapPin aria-hidden="true" /><span>5111 Plainfield Ave<br />Baltimore, MD 21206<span className="sr-only"> (opens in a new tab)</span></span></a><h3>Opening Hours</h3><p>Monday - Friday<br />9:00 am - 5:00 pm</p></section><form onSubmit={submit} className="contact-form"><p className="preview-notice"><strong>Local preview:</strong> this form saves test enquiries on this computer only. It does not send email.</p><div className="name-fields"><label>First Name<input name="firstName" autoComplete="given-name" required maxLength={100} /></label><label>Last Name<input name="lastName" autoComplete="family-name" required maxLength={100} /></label></div><label>Email<input type="email" name="email" autoComplete="email" required maxLength={254} /></label><label>Message<textarea name="message" rows={6} required maxLength={5000} /></label><button type="submit" className="button-gold" disabled={busy}>{busy ? 'Saving...' : 'Save Test Enquiry'}<ArrowRight size={20} aria-hidden="true" /></button><p ref={statusRef} tabIndex={-1} role="status" className={'form-status ' + (failed ? 'error' : '')}>{status}</p></form></div></div>;
 }
 
 function Projects() {
-  return <><div className="container projects-page"><p className="eyebrow">Design / Community / Stewardship</p><h1 className="rule-heading">Our Work</h1><p className="page-intro">Explore the places, people, and practices behind our ecological approach.</p></div><FieldGallery /><ConversationBanner /></>;
+  return <div className="container projects-page"><h1 className="rule-heading">Our Work</h1><img className="project-image" src="/assets/project.jpg" alt="Synrgy ecological project" /><Link className="button-gold" to="/contact-us">Talk About Your Project <ArrowRight size={20} aria-hidden="true" /></Link></div>;
 }
 
 function Policy({ policy }) {
